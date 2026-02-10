@@ -676,7 +676,7 @@ const activeTitle = activeId ? `${activeMessages[activeMessages.length - 1]?.cus
       {/* Conversation List */}
       <div
         className={[
-          "col-span-12 md:col-span-3 bg-white border-r border-[#ffffff]",
+          "col-span-12 md:col-span-3 bg-white border-r border-[#d5d5d5]",
           showChatOnMobile ? "hidden md:block" : "block",
         ].join(" ")}
       >
