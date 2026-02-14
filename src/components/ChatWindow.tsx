@@ -1834,9 +1834,13 @@ useEffect(() => {
   </div>
 ) : null}
 
-{/* Bottom pill input (like screenshot) */}
-      <div className="px-4 md:px-16 pb-4 md:pb-6">
-        <div className="bg-[#2b2b2b] rounded-full px-4 py-3 flex items-center gap-3 shadow-inner">
+ {/* Bottom pill input (like screenshot) */}
+      <div className="px-4 md:px-16 pb-4 md:pb-6 max-[360px]:px-3 max-[320px]:px-2">
+        <div
+          className="bg-[#2b2b2b] rounded-full px-4 py-3 flex items-center gap-3 shadow-inner
+                     max-[360px]:px-3 max-[360px]:py-2 max-[360px]:gap-2
+                     max-[320px]:px-2 max-[320px]:py-2 max-[320px]:gap-1.5"
+        >
           {/* hidden file input */}
           <input
             ref={fileInputRef}
@@ -1853,15 +1857,15 @@ useEffect(() => {
             type="button"
             onClick={() => fileInputRef.current?.click()}
             disabled={!conversationId || sending}
-            className="w-10 h-10 rounded-full flex items-center justify-center text-white text-2xl hover:bg-[#3a3a3a] disabled:opacity-50"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-white text-2xl hover:bg-[#3a3a3a] disabled:opacity-50
+                       max-[360px]:w-9 max-[360px]:h-9 max-[360px]:text-xl
+                       max-[320px]:w-8 max-[320px]:h-8 max-[320px]:text-lg"
             title="Attach"
           >
             +
           </button>
 
-
-          
-{/* input */}
+          {/* input */}
           <input
             value={text}
             onChange={(e) => setText(e.target.value)}
@@ -1870,7 +1874,9 @@ useEffect(() => {
             }}
             placeholder={files.length ? `selected: ${files.length} file(s)` : "type your message"}
             disabled={!conversationId || sending}
-            className="flex-1 bg-transparent outline-none text-white placeholder-gray-400 text-base"
+            className="flex-1 min-w-0 bg-transparent outline-none text-white placeholder-gray-400 text-base
+                       max-[360px]:text-sm
+                       max-[320px]:text-[13px]"
           />
 
           {/* saved */}
@@ -1878,43 +1884,49 @@ useEffect(() => {
             type="button"
             onClick={openSaved}
             disabled={sending}
-            className="w-10 h-10 rounded-full flex items-center justify-center text-white text-lg hover:bg-[#3a3a3a] disabled:opacity-50"
+            className="w-10 h-10 rounded-full flex items-center justify-center text-white text-lg hover:bg-[#3a3a3a] disabled:opacity-50
+                       max-[360px]:w-9 max-[360px]:h-9 max-[360px]:text-base
+                       max-[320px]:w-8 max-[320px]:h-8 max-[320px]:text-[15px]"
             title="Saved"
           >
             ★
           </button>
 
-{/* search */}
-<button
-  type="button"
-  onClick={() => {
-    setSearchOpen(true);
-    // If user typed something in the message box and search is empty, use that as initial query.
-    // (Does not clear the message draft.)
-    if (!searchQ.trim() && text.trim()) setSearchQ(text.trim());
-  }}
-  disabled={!conversationId}
-  className="w-10 h-10 rounded-full flex items-center justify-center text-white text-lg hover:bg-[#3a3a3a] disabled:opacity-50"
-  title="Search in chat"
->
-  🔎
-</button>
+          {/* search */}
+          <button
+            type="button"
+            onClick={() => {
+              setSearchOpen(true);
+              // If user typed something in the message box and search is empty, use that as initial query.
+              // (Does not clear the message draft.)
+              if (!searchQ.trim() && text.trim()) setSearchQ(text.trim());
+            }}
+            disabled={!conversationId}
+            className="w-10 h-10 rounded-full flex items-center justify-center text-white text-lg hover:bg-[#3a3a3a] disabled:opacity-50
+                       max-[360px]:w-9 max-[360px]:h-9 max-[360px]:text-base
+                       max-[320px]:w-8 max-[320px]:h-8 max-[320px]:text-[15px]"
+            title="Search in chat"
+          >
+            🔎
+          </button>
 
           {/* send */}
           <button
             type="button"
             onClick={smartSend}
             disabled={!conversationId || sending || (!text.trim() && files.length === 0)}
-            className="w-10 h-10 rounded-full bg-white flex items-center justify-center disabled:opacity-50"
+            className="w-10 h-10 rounded-full bg-white flex items-center justify-center disabled:opacity-50
+                       max-[360px]:w-9 max-[360px]:h-9
+                       max-[320px]:w-8 max-[320px]:h-8"
             title="Send"
           >
-            ↑
+            <span className="text-black text-lg max-[360px]:text-base max-[320px]:text-[15px]">↑</span>
           </button>
         </div>
 
         {/* file + error */}
         {files.length > 0 && (
-          <div className="mt-2 text-sm text-gray-400">
+          <div className="mt-2 text-sm text-gray-400 max-[360px]:text-xs">
             Selected: <span className="font-medium">{files.length} file(s)</span>
             <button type="button" className="ml-2 underline" onClick={() => setFiles([])}>
               remove
@@ -1923,7 +1935,7 @@ useEffect(() => {
         )}
 
         {errMsg && (
-          <div className="mt-2 text-sm text-red-600">
+          <div className="mt-2 text-sm text-red-600 max-[360px]:text-xs">
             {errMsg}
           </div>
         )}
